@@ -1,0 +1,54 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "사건번호",
+  "sampleCsv": "사건번호,법원\r\n2025타경12345,예시남부지방법원\r\n",
+  "sampleValues": [
+    "2025타경12345"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/court_auction_estimate": {
+      "item": {
+        "appraisedPrice": 450000000,
+        "minimumPrice": 288000000
+      },
+      "estimate": {
+        "low": 286000000,
+        "mid": 312000000,
+        "high": 341000000
+      },
+      "confidence": "medium",
+      "basis": {
+        "sample_count": 46,
+        "win_probability_pct": 59.7
+      },
+      "cost": 80
+    }
+  },
+  "expect": {
+    "예상 중간": "312,000,000",
+    "낙찰 확률": "59.7%"
+  },
+  "expectedRows": [
+    {
+      "입력값": "2025타경12345",
+      "감정가": "450,000,000",
+      "최저가": "288,000,000",
+      "예상 하한": "286,000,000",
+      "예상 중간": "312,000,000",
+      "예상 상한": "341,000,000",
+      "신뢰도": "medium",
+      "표본 수": 46,
+      "낙찰 확률": "59.7%",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/court_auction_estimate"
+  ],
+  "expectedFirstParams": {
+    "case_no": "2025타경12345",
+    "court": "예시남부지방법원"
+  }
+}
